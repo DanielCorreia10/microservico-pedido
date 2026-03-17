@@ -11,13 +11,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Configuration
 public class RabbitMQConfig {
-    // @Value("${broker.queue.processamento.name}")
-    // private String queue;
+    @Value("${broker.queue.processamento.name}")
+    private String queue;
 
-    // @Bean
-    // public Queue queue() {
-    //     return new Queue(queue, true);
-    // }
+    @Bean
+    public Queue queue() {
+        return new Queue(queue, true);
+    }
 
     @Bean
     public Jackson2JsonMessageConverter messageConverter() {
